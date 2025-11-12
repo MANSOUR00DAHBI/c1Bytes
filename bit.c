@@ -1,35 +1,28 @@
 // main.c
 // TODO : read bite
-#include <stdio.h>
-int powre(int nummber, int size)
-{
-    int result = 1;
-    for (size_t i = 0; i < size; i++)
-    {
-        result = result * nummber;
-    }
-    return result;
-}
-int sum_powre(int nummber, int size)
-{
-    int result;
+#include "bit.h"
+/* | a & b |
+    0 | 0 | 0
+    0 | 1 | 0
+    0 | 1 | 0
+    0 | 0 | 0
+    1 | 0 | 0
+    1 | 1 | 0
+    1 | 1 | 0
+    1 | 0 | 0
 
-    result += powre(nummber, size);
-    return result;
-}
 
+
+//*/
 int main()
 {
-    int as;
-    printf("hello, world..!\n");
-    for (size_t i = 0; i < 8; i++)
+    // example();
+    for (unsigned i = 0; i < 7; i++)
     {
-        as = sum_powre(2, i + 1);
-
-        printf("%d ", powre(2, i));
+        unsigned mask = i % 2;
+        printf("-> %d %% %d : %d |", i, 2, (mask != 0) ? 1 : 0);
     }
     printf("\n");
 
-    printf("%d \n", as);
     return 0;
 }

@@ -1,25 +1,41 @@
 #MAKEFILE 
-.PHONE:
+.PHONY: all clean install
 
 CC= gcc 
-FLAGS= -Wall -Wextra -Wswitch-enum -lm 
+FLAGS= -Wall -Wextra -Wswitch-enum -std=c99
+LDFLAGS= -lm 
+ifeq ($(OS) , Windows_NT)
+DETECTED := Windows
+ASMFORMAT := win64
+EXE := mypro_win
+else
+DETECTED := $(shell uname -s)
+ASMFORMAT := elf64
+EXE := mypro_lnx
+endif
 
-all: mypro_w mypro_u clean
-#ifq(SO,Windows_NT)
-#complier Windows 
-mypro_w: bit_w.o 
-	$(CC) -o mypro_w bit_w.o $(FLAGS)
 
-bit_w.o: bit.c 
-	$(CC) -c bit.c -o bit_w.o 
 
-#else
-mypro_u: bit.o 
-	$(CC) -o mypro_u  bit.o $(FLAGS)
+all: $(EXE)
+
+$(EXE): bit.o decla.o
+	$(CC) -o  $(EXE) bit.o  decla.o $(FLAGS) $(LDFLAGS)
 
 bit.o: bit.c 
-	$(CC) -c bit.c -o bit.o 
+	$(CC) -c bit.c -o bit.o  $(FLAGS)
+decla.o: declaration.asm
+	nasm -f $(ASMFORMAT) declaration.asm  -o decla.o
 
-#endif
+
+ifeq ($(DETECTED) ,Windows)
+install:
+	@echo "Installing on Windows "
+else ifeq ($(DETECTED),Darwin)
+install:
+	@echo "Installing on macs "
+else 
+install:
+	@echo "Installing on linux or other OS...."
+endif
 clean:
 	rm -f *.o 
